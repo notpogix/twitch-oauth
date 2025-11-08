@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Twitch OAuth Relay</title></head>
+<body>
+<script>
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      // Send the code to the overlay window that opened this page
+      if (window.opener) {
+        window.opener.postMessage({ type: 'twitch_oauth_code', code }, '*');
+      }
+      // Clean URL and show a message
+      history.replaceState({}, '', window.location.origin + window.location.pathname);
+      document.body.textContent = 'OAuth complete. You may close this window.';
+    } else {
+      document.body.textContent = 'No code found.';
+    }
+  })();
+</script>
+</body>
+</html>
